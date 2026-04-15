@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:SpecialDays.ViewModels"
+             x:Class="SpecialDays.Views.EditDayPage"
+             Title="Special Day"
+             x:DataType="viewmodels:EditDayViewModel">
+
+    <!-- Gradient Background -->
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#0F2027" Offset="0.0" />
+            <GradientStop Color="#203A43" Offset="0.5" />
+            <GradientStop Color="#2C5364" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <Frame BackgroundColor="#10FFFFFF" CornerRadius="15" Padding="15" BorderColor="Transparent" HasShadow="False">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Title" FontSize="14" TextColor="#A0FFFFFF" />
+                    <Entry Text="{Binding DayTitle}" 
+                           Placeholder="E.g., Ann's Birthday" 
+                           PlaceholderColor="#50FFFFFF" 
+                           TextColor="White"
+                           FontSize="18"
+                           BackgroundColor="Transparent" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="#10FFFFFF" CornerRadius="15" Padding="15" BorderColor="Transparent" HasShadow="False">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Description" FontSize="14" TextColor="#A0FFFFFF" />
+                    <Editor Text="{Binding DayDescription}" 
+                            Placeholder="Write some notes..." 
+                            PlaceholderColor="#50FFFFFF"
+                            TextColor="White"
+                            FontSize="16"
+                            HeightRequest="120"
+                            BackgroundColor="Transparent" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="#10FFFFFF" CornerRadius="15" Padding="15" BorderColor="Transparent" HasShadow="False">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Date" FontSize="14" TextColor="#A0FFFFFF" />
+                    <DatePicker Date="{Binding EventDate}" 
+                                TextColor="White" 
+                                FontSize="18"
+                                BackgroundColor="Transparent" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Grid ColumnDefinitions="*, *" ColumnSpacing="15" Margin="0,30,0,0">
+                <Button Grid.Column="0" 
+                        Text="Delete" 
+                        Command="{Binding DeleteCommand}"
+                        BackgroundColor="#AAFF3B30"
+                        TextColor="White"
+                        CornerRadius="25"
+                        HeightRequest="50"
+                        FontAttributes="Bold"
+                        IsVisible="{Binding IsEditing}" />
+
+                <Button Grid.Column="1" 
+                        Text="Save" 
+                        Command="{Binding SaveCommand}"
+                        BackgroundColor="#FFD700"
+                        TextColor="#0F2027"
+                        CornerRadius="25"
+                        HeightRequest="50"
+                        FontAttributes="Bold"
+                        IsVisible="{Binding IsEditing}" />
+
+                <Button Grid.Column="0" Grid.ColumnSpan="2"
+                        Text="Save" 
+                        Command="{Binding SaveCommand}"
+                        BackgroundColor="#FFD700"
+                        TextColor="#0F2027"
+                        CornerRadius="25"
+                        HeightRequest="50"
+                        FontAttributes="Bold"
+                        IsVisible="{Binding IsNotEditing}" />
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

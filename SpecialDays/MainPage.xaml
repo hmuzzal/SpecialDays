@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:SpecialDays.ViewModels"
+             xmlns:models="clr-namespace:SpecialDays.Models"
+             x:Class="SpecialDays.MainPage"
+             Title="Special Days"
+             x:DataType="viewmodels:MainViewModel">
+
+    <!-- Gradient Background -->
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#0F2027" Offset="0.0" />
+            <GradientStop Color="#203A43" Offset="0.5" />
+            <GradientStop Color="#2C5364" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid>
+        <!-- The list of days -->
+        <CollectionView ItemsSource="{Binding Days}"
+                        SelectionMode="None"
+                        Margin="15,20,15,0">
+            <CollectionView.EmptyView>
+                <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="15">
+                    <Label Text="No Special Days Yet" FontSize="22" TextColor="#A0FFFFFF" HorizontalOptions="Center" FontAttributes="Bold"/>
+                    <Label Text="Tap + to add your first reminder!" FontSize="16" TextColor="#80FFFFFF" HorizontalOptions="Center"/>
+                </StackLayout>
+            </CollectionView.EmptyView>
+            
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:SpecialDay">
+                    <Grid Padding="0,0,0,15">
+                        <Frame BackgroundColor="#20FFFFFF"
+                               BorderColor="Transparent"
+                               CornerRadius="20"
+                               Padding="20"
+                               HasShadow="False">
+                            <Grid RowDefinitions="Auto, Auto" ColumnDefinitions="*, Auto">
+                                
+                                <Label Grid.Row="0" Grid.Column="0" Text="{Binding Title}" FontSize="20" FontAttributes="Bold" TextColor="White" />
+                                <Label Grid.Row="1" Grid.Column="0" Text="{Binding Description}" FontSize="14" TextColor="#D0FFFFFF" Margin="0,5,0,0" MaxLines="2" LineBreakMode="TailTruncation" />
+
+                                <Frame Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" 
+                                       BackgroundColor="#30000000" 
+                                       CornerRadius="15" 
+                                       BorderColor="Transparent" 
+                                       Padding="10,5" 
+                                       VerticalOptions="Center">
+                                    <Label Text="{Binding EventDate, StringFormat='{0:MMM dd}'}" FontSize="16" FontAttributes="Bold" TextColor="#FFD700" />
+                                </Frame>
+                            </Grid>
+                            
+                            <!-- Bind a tap gesture to the whole card -->
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer 
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:MainViewModel}}, Path=EditDayCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </Frame.GestureRecognizers>
+                        </Frame>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Floating Action Button -->
+        <Button Text="+" 
+                Command="{Binding AddDayCommand}"
+                FontSize="32"
+                FontAttributes="Bold"
+                BackgroundColor="#FFD700"
+                TextColor="#0F2027"
+                CornerRadius="35"
+                WidthRequest="70"
+                HeightRequest="70"
+                HorizontalOptions="End"
+                VerticalOptions="End"
+                Margin="0,0,30,40"
+                Shadow="{Shadow Brush=Black, Offset='0,5', Radius=10, Opacity=0.3}" />
+    </Grid>
+
+</ContentPage>
